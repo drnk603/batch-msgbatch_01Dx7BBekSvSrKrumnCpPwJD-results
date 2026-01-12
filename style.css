@@ -288,7 +288,7 @@ pre code {
 .c-logo {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  
   text-decoration: none;
   transition: transform var(--transition-base);
 }
@@ -413,7 +413,7 @@ pre code {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: var(--space-md);
+  
 }
 
 .c-nav__item,
@@ -501,7 +501,7 @@ pre code {
   .navbar-nav {
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-xs);
+    
     width: 100%;
   }
 
@@ -712,7 +712,7 @@ button[type="submit"]:active {
 .form-check {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-md);
+  
   padding: var(--space-md) 0;
 }
 
@@ -888,7 +888,7 @@ button[type="submit"]:active {
   list-style: none;
   margin: 0;
   padding: var(--space-md) 0;
-  gap: var(--space-sm);
+  
   font-size: var(--font-size-sm);
 }
 
@@ -969,7 +969,7 @@ button[type="submit"]:active {
 .c-hero__cta {
   display: flex;
   justify-content: center;
-  gap: var(--space-md);
+  
   flex-wrap: wrap;
 }
 
@@ -1098,7 +1098,7 @@ button[type="submit"]:active {
 
 .c-ticker-content {
   display: flex;
-  gap: var(--space-2xl);
+  
   animation: ticker 30s linear infinite;
   width: max-content;
   padding-left: 100%;
@@ -1390,10 +1390,7 @@ button[type="submit"]:active {
   background-color: var(--color-white);
 }
 
-.bg-dark {
-  background-color: var(--color-neutral-900);
-  color: var(--color-text-on-dark);
-}
+
 
 .row {
   display: flex;
@@ -1710,7 +1707,7 @@ button[type="submit"]:active {
 }
 
 .gap-3 {
-  gap: var(--space-md);
+  
 }
 
 .position-relative {
@@ -1941,5 +1938,32 @@ address {
 
   .l-section {
     page-break-inside: avoid;
+  }
+}
+
+@media (max-width: 767px) {
+  * { gap: var(--space-sm); }
+  * { gap: var(--space-md); }
+  * { gap: var(--space-xs); }
+  * { gap: var(--space-2xl); }
+}
+
+/* AUTO-FIX: bg-dark improved contrast */
+.bg-dark > * {
+  color:white!important;
+}
+
+    body {
+          overflow-y: hidden;
+    }
+/* --- AUTO-INJECTED: AOS mobile/tablet override --- */
+@media (max-width: 1024px) {
+  [data-aos="fade-left"],
+  [data-aos="fade-right"] {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+  }
+  .c-logo__img {
+    display: none!important;
   }
 }

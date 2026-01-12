@@ -38,9 +38,9 @@
 
         validation: {
             patterns: {
-                email: /^[^s@]+@[^s@]+.[^s@]+$/,
-                phone: /^[ds+-()]{10,20}$/,
-                name: /^[a-zA-ZÀ-ÿs-']{2,50}$/,
+                email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                phone: /^[\d\s+\-()\/]{10,20}$/,
+                name: /^[a-zA-ZÀ-ÿ\s-']{2,50}$/,
                 message: /^.{10,500}$/s
             },
 
@@ -239,7 +239,7 @@
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             const target = entry.target;
-                            const endValue = parseInt(target.textContent.replace(/D/g, ''));
+                            const endValue = parseInt(target.textContent.replace(/\D/g, ''));
                             const duration = 2000;
                             const increment = endValue / (duration / 16);
                             let current = 0;
